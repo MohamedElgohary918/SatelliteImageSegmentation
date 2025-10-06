@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ project.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="brand"><a href="{{ url_for('home') }}">{{ project.title }}</a></div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('model_page') }}">Model</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>{{ project.title }}</h1>
+      <p class="lead">{{ project.summary }}</p>
+    </section>
+
+    <!-- Project Description -->
+    <section class="card">
+      <h2>Project Description</h2>
+      <p>
+        This project focuses on <strong>semantic segmentation</strong> of satellite images using a 
+        <strong>U-Net deep learning model</strong>.
+      </p>
+      <p>
+        The dataset consists of multi-spectral images (<code>.tif</code> format) with 
+        <strong>12 channels</strong>, each providing unique information about land, vegetation, water, 
+        and atmospheric conditions.
+      </p>
+      <p>The goal is to detect and segment <strong>water bodies</strong> from multi-spectral satellite data.</p>
+    </section>
+
+    <!-- Dataset and Channels -->
+    <section class="card">
+      <h2>Dataset and Channels</h2>
+      <p>
+        Each input image has <strong>12 spectral bands</strong> and auxiliary layers. 
+        Below is a summary of the main channels:
+      </p>
+
+      <table class="channels">
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>Wavelength / Data</th>
+            <th>Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Coastal Aerosol</td><td>≈ 0.43 µm</td><td>Detects tiny atmospheric particles, useful for haze/smoke removal and shallow water analysis.</td></tr>
+          <tr><td>Blue</td><td>≈ 0.49 µm</td><td>Penetrates water, helps in depth & quality analysis, vegetation/urban studies.</td></tr>
+          <tr><td>Green</td><td>≈ 0.56 µm</td><td>Sensitive to chlorophyll, used for vegetation monitoring.</td></tr>
+          <tr><td>Red</td><td>≈ 0.66 µm</td><td>Strongly absorbed by vegetation; combined with NIR for NDVI.</td></tr>
+          <tr><td>NIR (Near Infrared)</td><td>≈ 0.84 µm</td><td>Vegetation health & biomass, distinguishes water (appears dark).</td></tr>
+          <tr><td>SWIR1</td><td>≈ 1.6 µm</td><td>Sensitive to soil/vegetation moisture, drought and fire mapping.</td></tr>
+          <tr><td>SWIR2</td><td>≈ 2.2 µm</td><td>Distinguishes snow, ice, clouds, used in geology & burnt area mapping.</td></tr>
+          <tr><td>QA Band</td><td>Metadata</td><td>Quality mask for cloud, shadow, snow filtering.</td></tr>
+          <tr><td>Elevation (DEM)</td><td>External</td><td>Provides elevation, slope, hydrological analysis.</td></tr>
+          <tr><td>Land Cover (ESA World Cover)</td><td>Classification</td><td>Urban, forest, cropland, grassland, water.</td></tr>
+          <tr><td>Water Occurrence Probability</td><td>Derived</td><td>Frequency of water presence over time.</td></tr>
+          <tr><td>Binary Water Mask</td><td>Derived</td><td>1 = water, 0 = not water, used as training labels.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="img-block">
+        <img src="{{ url_for('static', filename='images/Untitled.jpeg') }}" alt="Spectral channels illustration">
+        <figcaption>Visualization of dataset channels.</figcaption>
+      </div>
+    </section>
+
+    <!-- Model -->
+    <section class="card">
+      <h2>Model</h2>
+      <ul>
+        <li><strong>Architecture:</strong> U-Net (encoder-decoder structure with skip connections).</li>
+        <li><strong>Input size:</strong> 128 × 128 × 12 (all spectral channels used).</li>
+        <li><strong>Output:</strong> Binary mask (water vs non-water).</li>
+        <li><strong>Loss Function:</strong> Binary Crossentropy.</li>
+        <li><strong>Optimizer:</strong> Adam.</li>
+      </ul>
+
+      <div class="img-block">
+        <img src="{{ url_for('static', filename='images/u-net-architecture.png') }}" alt="U-Net architecture">
+        <figcaption>U-Net architecture used for semantic segmentation.</figcaption>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <small>© {{ project.title }} — Contact: mohamedelgohary978@gmail.com</small>
+    </footer>
+  </main>
+</body>
+</html>

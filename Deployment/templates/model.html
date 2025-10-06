@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Model Inference</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='model.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Run the Segmentation Model</h2>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+      <label for="file">Upload a Satellite Image (.tif):</label>
+      <input type="file" id="file" name="file" accept=".tif,image/*" required>
+      <button type="submit">Predict</button>
+    </form>
+
+    <div id="loading" style="display: none;">Processing... Please wait.</div>
+
+    <div id="result" style="display: none;">
+      <h3>Prediction Result:</h3>
+      <div class="images">
+        <div>
+          <h4>Satellite Image (RGB)</h4>
+          <img id="preview-img" src="" alt="RGB Preview" />
+        </div>
+        <div>
+          <h4>Predicted Mask</h4>
+          <img id="mask-img" src="" alt="Mask" />
+        </div>
+      </div>
+    </div>
+
+    <p><a href="{{ url_for('home') }}">⬅ Back to Home</a></p>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const form = document.getElementById('uploadForm');
+    const loading = document.getElementById('loading');
+    const result = document.getElementById('result');
+    const previewImg = document.getElementById('preview-img');
+    const maskImg = document.getElementById('mask-img');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loading.style.display = 'block';
+      result.style.display = 'none';
+
+      const formData = new FormData(form);
+
+      try {
+        const resp = await fetch('/predict', { method: 'POST', body: formData });
+
+        if (!resp.ok) {
+          const text = await resp.text().catch(() => resp.statusText);
+          throw new Error(`Prediction failed: ${resp.status} ${text}`);
+        }
+
+        const data = await resp.json();
+
+        // Show returned images
+        previewImg.src = data.preview_url;
+        maskImg.src = data.mask_url;
+
+        result.style.display = 'block';
+      } catch (err) {
+        alert(err.message);
+        console.error(err);
+      } finally {
+        loading.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* General body style to match main.css */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container styling */
+.container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Headings */
+h2, h3 {
+    color: #0077b6;  /* main accent color */
+    margin-bottom: 20px;
+}
+
+/* Form styles */
+form {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+input[type="file"] {
+    margin: 15px 0;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Button styling */
+button {
+    background-color: #0077b6;
+    color: white;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: #005f8a;
+}
+
+/* Loading message */
+#loading {
+    margin: 15px 0;
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+/* Result section */
+#result {
+    margin-top: 25px;
+}
+
+#result img {
+    max-width: 100%;
+    border: 2px solid #0077b6;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* Back link */
+a {
+    display: inline-block;
+    margin-top: 25px;
+    color: #0077b6;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #005f8a;
+}
